@@ -562,6 +562,13 @@ form.dg .ferr{color:#e0a08e}
 section.s,.priv{border-bottom-color:var(--line2)}
 .fine{border-top-color:var(--line2)}
 .sig .line{border-top-color:var(--line)}
+
+/* tooltip controlado por script */
+.tip::after{display:none!important}
+.tip{cursor:pointer;border-bottom:1px dotted var(--sage2)}
+#tipbox{position:fixed;left:0;top:0;z-index:95;max-width:260px;background:var(--off);color:#18211c;font-size:.8rem;line-height:1.45;padding:.6rem .85rem;border-radius:12px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#tipbox.on{opacity:1;transform:none}
+@media (max-width:760px),(hover:none){.lbhint .kb{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -602,14 +609,14 @@ section.s,.priv{border-bottom-color:var(--line2)}
       <div>
         <div class="eye mono" id="heroeye">Sites e anúncios para médicos</div>
         <h1><span class="data" id="h1n">125 dos 160</span> primeiros resultados para médicos no Google Maps têm site.</h1>
-        <p class="lead">Levantei pediatras, ginecologistas, dermatologistas e cardiologistas em Palmas e em Vitória. Quem não tem site aparece na mesma lista de quem tem, com menos para mostrar. Eu faço o site e o anúncio desses consultórios.</p>
+        <p class="lead">A GM levantou pediatras, ginecologistas, dermatologistas e cardiologistas em Palmas e em Vitória. Quem não tem site aparece na mesma lista de quem tem, com menos para mostrar. A GM faz o site e o anúncio desses consultórios.</p>
         <div class="acts">
           <a class="btn" href="#achados">Ver quem aparece antes de mim</a>
           <a class="tlink" href="#casos">Abrir os casos</a>
         </div>
       </div>
       <div class="sample" aria-label="Resumo da amostra">
-        <div class="stt">O que eu pesquisei</div>
+        <div class="stt">O que a GM pesquisou</div>
         <p class="sdesc">Os 20 primeiros médicos e clínicas do Google Maps em 8 buscas. Cada linha é uma busca; cada bolinha, um perfil, na ordem em que aparece.</p>
         <div class="key"><span><i class="s"></i><b id="k-s">125</b> têm site</span><span><i></i><b id="k-n">35</b> não têm site</span></div>
         <div class="cells" id="cells"></div>
@@ -651,7 +658,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
 
 <section class="s" id="casos">
   <div class="wrap">
-    <div class="sh"><div class="n">CASOS</div><div><h2>Projetos que eu fiz</h2><p>Os três são trabalhos da GM para clientes reais e estão publicados. Navegue por eles aqui mesmo ou abra o endereço original.</p></div></div>
+    <div class="sh"><div class="n">CASOS</div><div><h2>Projetos da GM no ar</h2><p>Os três foram desenvolvidos pela GM para clientes reais e estão publicados. Navegue por eles aqui mesmo ou abra o endereço original.</p></div></div>
     <div id="cases"></div>
   </div>
 </section>
@@ -679,7 +686,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
     </div>
     <p class="ilu">Ilustração do problema e da solução. Os exemplos abaixo são reais e estão no ar.</p>
 
-    <div class="sol"><h3>Como eu resolvo</h3><p>Reúno todos os vídeos que o médico já publicou, assisto um por um, classifico por tema, escrevo título e resumo e monto no site uma biblioteca com busca. Cada área de atendimento ganha um atalho para os vídeos do mesmo assunto, e o agendamento fica a um toque.</p></div>
+    <div class="sol"><h3>Como a GM resolve</h3><p>A GM reúne todos os vídeos que o médico já publicou, assiste um por um, classifica por tema, escreve título e resumo e monta no site uma biblioteca com busca. Cada área de atendimento ganha um atalho para os vídeos do mesmo assunto, e o agendamento fica a um toque.</p></div>
 
     <div class="vx">
       <div class="vt">
@@ -709,9 +716,9 @@ section.s,.priv{border-bottom-color:var(--line2)}
       <div><b>O Google passa a entender os vídeos</b><p>O Google lê texto. Com título e resumo no site, o assunto de cada vídeo fica visível para a busca.</p></div>
       <div><b>O paciente conhece o médico antes da consulta</b><p>Vê como o médico explica, sente segurança para agendar e chega com menos dúvidas.</p></div>
       <div><b>Cada atendimento leva aos vídeos certos</b><p>Na área de histeroscopia, um link mostra os 13 vídeos sobre histeroscopia.</p></div>
-      <div><b>Nenhum vídeo novo para gravar</b><p>Uso o que já está no perfil. O vídeo abre no player oficial do Instagram e só carrega quando a pessoa clica, então o site continua leve.</p></div>
+      <div><b>Nenhum vídeo novo para gravar</b><p>O material já publicado no perfil é aproveitado. O vídeo abre no player oficial do Instagram e só carrega quando a pessoa clica, então o site continua leve.</p></div>
     </div>
-    <div class="vcta"><p>Já publica vídeos no Instagram? Eu vejo quantos você tem e como ficariam organizados no seu site.</p><a class="btn" id="vcta" href="#" target="_blank" rel="noopener">Quero meus vídeos organizados</a></div>
+    <div class="vcta"><p>Já publica vídeos no Instagram? A GM levanta quantos você tem e mostra como ficariam organizados no seu site.</p><a class="btn" id="vcta" href="#" target="_blank" rel="noopener">Quero meus vídeos organizados</a></div>
   </div>
 </section>
 
@@ -720,7 +727,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
     <div class="sh"><div class="n">POR QUE A GM</div><div><h2>Práticas de excelência em todo projeto</h2><p>Cada consultório tem um momento diferente, e o projeto parte dele. Estas práticas valem para qualquer trabalho da GM, e as que têm exemplo apontam para um caso no ar.</p></div></div>
     <div class="pq-l">
       <article class="pr wide"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><div><h3>Análise completa do contexto do profissional</h3><p>Especialidade, cidade, posição no Google, o que já é publicado no Instagram, perfil dos pacientes e momento do consultório entram na análise. A proposta é montada a partir desse retrato: pode ser um site, uma página de vendas, anúncios ou um ajuste no que já existe.</p><span class="ex2">Exemplo: a Clínica ELO precisava de um site pronto antes da inauguração; a Dra. Mayze, de uma página para vender o e-book. Necessidades diferentes, entregas diferentes.</span></div></article>
-      <article class="pr"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></svg></div><div><h3>Regras do CFM desde o rascunho</h3><p>Textos escritos considerando a <b class="tip" tabindex="0" data-tip="Resolução nº 2.336/2023: lida inteira, prometo.">Resolução CFM nº 2.336/2023</b>: CRM e RQE junto do nome, nenhuma promessa de resultado e linguagem informativa. Conteúdo médico só vai ao ar com aprovação do profissional.</p></div></article>
+      <article class="pr"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></svg></div><div><h3>Regras do CFM desde o rascunho</h3><p>Textos escritos considerando a <b class="tip" tabindex="0" data-tip="Resolução nº 2.336/2023: lida inteira, do primeiro ao último artigo.">Resolução CFM nº 2.336/2023</b>: CRM e RQE junto do nome, nenhuma promessa de resultado e linguagem informativa. Conteúdo médico só vai ao ar com aprovação do profissional.</p></div></article>
       <article class="pr"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg></div><div><h3>Vídeos do Instagram organizados no site</h3><p>Os vídeos já publicados são separados por tema, ganham título e resumo e passam a ter busca pela dúvida do paciente.</p><a class="ex2 lk" href="#videos">62 vídeos da Dra. Veruska e 329 conteúdos da ELO</a></div></article>
       <article class="pr"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></div><div><h3>Dado no lugar de promessa</h3><p>O diagnóstico usa a busca real da cidade do profissional. Nos anúncios, o relatório chega a cada 15 dias, com o valor investido e os contatos gerados.</p><a class="ex2 lk" href="#achados">Levantamento de 160 perfis</a></div></article>
       <article class="pr"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg></div><div><h3>Site e anúncio pelo mesmo responsável</h3><p>O anúncio leva para uma página pensada para ele, e o Pixel da Meta já sai instalado. Ninguém precisa alinhar nada entre duas empresas.</p><span class="ex2">Exemplo: a página para anúncios da Dra. Veruska.</span></div></article>
@@ -733,13 +740,13 @@ section.s,.priv{border-bottom-color:var(--line2)}
 
 <section class="s" id="conduta">
   <div class="wrap">
-    <div class="sh"><div class="n">CONDUTA</div><div><h2>O que eu faço em cada situação</h2><p>Encontre a linha mais parecida com o seu momento. O link leva a conversa já com o contexto.</p></div></div>
+    <div class="sh"><div class="n">CONDUTA</div><div><h2>O que a GM faz em cada situação</h2><p>Encontre a linha mais parecida com o seu momento. O link leva a conversa já com o contexto.</p></div></div>
     <table class="cd"><thead><tr><th>Situação</th><th>Conduta</th><th>Prazo</th><th></th></tr></thead><tbody id="cdbody"></tbody></table>
     <div class="doc">
       <div class="hd"><span class="mono" style="color:var(--sageInk)">Trecho de escopo</span><b>O que fica escrito antes de começar</b><p>Adaptado dos escopos da Clínica ELO e da Dra. Veruska Amaral.</p></div>
       <ol>
         <li><span>O domínio é registrado no seu nome, no Registro.br.</span></li>
-        <li><span>Os textos seguem a <b class="tip" tabindex="0" data-tip="Resolução nº 2.336/2023: li inteira, prometo.">Resolução CFM nº 2.336/2023</b>, e o conteúdo médico só vai ao ar com a sua aprovação.</span></li>
+        <li><span>Os textos seguem a <b class="tip" tabindex="0" data-tip="Resolução nº 2.336/2023: lida inteira, do primeiro ao último artigo.">Resolução CFM nº 2.336/2023</b>, e o conteúdo médico só vai ao ar com a sua aprovação.</span></li>
         <li><span>Você revisa o site antes da publicação e tem até duas rodadas de ajustes.</span></li>
         <li><span>Depois da publicação, há 30 dias para correção de falhas técnicas.</span></li>
         <li><span>Após a quitação, o uso do site, do layout e dos textos é seu, de forma permanente. O código-fonte é entregue se você pedir.</span></li>
@@ -753,8 +760,8 @@ section.s,.priv{border-bottom-color:var(--line2)}
     <div class="sh"><div class="n">DIAGNÓSTICO</div><div><h2>Diagnóstico gratuito</h2></div></div>
     <div class="form">
       <div class="side">
-        <p>Com estes dados, eu faço a busca do seu consultório no Google Maps e respondo em até 24 horas com quem aparece antes de você e o que cada um tem.</p>
-        <ol><li>Você preenche e envia.</li><li>O WhatsApp abre com a mensagem pronta.</li><li>Eu respondo com o diagnóstico, sem compromisso.</li></ol>
+        <p>Com estes dados, a GM faz a busca do seu consultório no Google Maps e responde em até 24 horas com quem aparece antes de você e o que cada um tem.</p>
+        <ol><li>Você preenche e envia.</li><li>O WhatsApp abre com a mensagem pronta.</li><li>A GM responde com o diagnóstico, sem compromisso.</li></ol>
       </div>
       <form class="dg" id="dg" novalidate>
         <div class="f"><label for="f-nome">Nome *</label><input id="f-nome" autocomplete="name" placeholder="Dra. Ana Souza"></div>
@@ -767,7 +774,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
           <label><input type="radio" name="site" value="tenho site e quero melhorar"><span>Tenho e quero melhorar</span></label>
           <label><input type="radio" name="site" value="estou abrindo uma clínica"><span>Estou abrindo uma clínica</span></label>
         </div></div>
-        <div class="ferr" id="ferr">Preencha nome, especialidade e cidade para eu fazer a busca.</div>
+        <div class="ferr" id="ferr">Preencha nome, especialidade e cidade para a GM fazer a busca.</div>
         <div class="send"><a class="tlink" href="#" data-priv style="font-weight:400;font-size:.86rem">Como trato esses dados</a><button class="btn" type="submit">Receber meu diagnóstico</button></div>
       </form>
     </div>
@@ -779,7 +786,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
     <div class="sh"><div class="n">DÚVIDAS</div><div><h2>Dúvidas antes de começar</h2></div></div>
     <div class="faq">
       <div class="obs" id="obs"></div>
-      <aside><div><b>Sua dúvida não está aqui?</b><p>Pergunte direto. Eu respondo por mensagem, sem reunião e sem compromisso.</p></div><a class="btn" id="faqwa" href="#" target="_blank" rel="noopener">Perguntar pelo WhatsApp</a></aside>
+      <aside><div><b>Sua dúvida não está aqui?</b><p>Pergunte direto. A resposta vem por mensagem, sem reunião e sem compromisso.</p></div><a class="btn" id="faqwa" href="#" target="_blank" rel="noopener">Perguntar pelo WhatsApp</a></aside>
     </div>
   </div>
 </section>
@@ -800,7 +807,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
   <div class="lbstage" id="lbstage">
     <div class="lbdev" id="lbdev"><div class="lbbar"><i></i><i></i><i></i><span id="lburl"></span></div><div class="lbvp"><iframe id="lbframe" src="about:blank"></iframe></div></div>
   </div>
-  <div class="lbhint">Role dentro da tela para navegar. Esc ou o X para fechar.</div>
+  <div class="lbhint">Role dentro da tela para navegar.<span class="kb"> Esc ou o X para fechar.</span></div>
 </div>
 
 <footer>
@@ -908,13 +915,13 @@ dg.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',()=>i.
 /* ===== observações ===== */
 const F=[
  ['Quanto tempo leva para o site ficar pronto?','Em média, dez dias úteis. O prazo depende do tamanho do site, das funcionalidades, do envio dos materiais e do que você precisa, e fica definido na contratação.'],
- ['Você só faz sites para médicos e clínicas?','Não. A área da saúde é onde tenho mais casos, mas também faço sites institucionais para advogados, contadores, arquitetos, profissionais autônomos e negócios locais.'],
- ['Os textos seguem as normas do CFM?','Sim. Escrevo considerando a Resolução CFM nº 2.336/2023, e nada com conteúdo médico vai ao ar sem a sua revisão.'],
+ ['Você só faz sites para médicos e clínicas?','Não. A área da saúde é onde a GM tem mais casos, mas também desenvolve sites institucionais para advogados, contadores, arquitetos, profissionais autônomos e negócios locais.'],
+ ['Os textos seguem as normas do CFM?','Sim. Os textos são escritos considerando a Resolução CFM nº 2.336/2023, e nada com conteúdo médico vai ao ar sem a sua revisão.'],
  ['E se eu quiser alterar alguma coisa no site?','Antes de publicar, você revisa e tem até duas rodadas de ajustes. Depois, há 30 dias para corrigir falhas técnicas. Alterações novas são combinadas à parte. Como o site é seu, você também pode mexer nele com outro profissional.'],
  ['O domínio e o site ficam no meu nome?','Sim. O domínio é registrado no seu nome, e após a quitação o uso do site, do layout e dos textos é seu, de forma permanente.'],
- ['Como funcionam os anúncios?','São publicações patrocinadas no Instagram e no Facebook, mostradas para quem você quer alcançar, por região, idade e interesses. Eu planejo as campanhas, preparo textos e peças com os seus materiais, envio para aprovação o que tiver informação médica, acompanho os resultados e mando relatório a cada 15 dias. A verba é paga por você direto à Meta, e as contas ficam no seu nome.'],
- ['E se eu não tiver identidade visual?','Se você já tem logo, cores e fontes, eu uso no site seguindo as diretrizes da sua marca. Se ainda não tem, a gente avalia junto o melhor caminho para o seu caso antes de começar o site.'],
- ['Preciso gravar vídeos para o site?','Não. Eu uso os vídeos que você já publicou no Instagram: separo por tema, escrevo título e resumo e coloco no site com busca. Se você publicar vídeos novos depois, a inclusão é combinada à parte.'],
+ ['Como funcionam os anúncios?','São publicações patrocinadas no Instagram e no Facebook, mostradas para quem você quer alcançar, por região, idade e interesses. A GM planeja as campanhas, prepara textos e peças com os seus materiais, envia para aprovação o que tiver informação médica, acompanha os resultados e manda relatório a cada 15 dias. A verba é paga por você direto à Meta, e as contas ficam no seu nome.'],
+ ['E se eu não tiver identidade visual?','Se você já tem logo, cores e fontes, a GM aplica no site seguindo as diretrizes da sua marca. Se ainda não tem, a GM avalia com você o melhor caminho para o seu caso antes de começar o site.'],
+ ['Preciso gravar vídeos para o site?','Não. A GM usa os vídeos que você já publicou no Instagram: separa por tema, escreve título e resumo e coloca no site com busca. Se você publicar vídeos novos depois, a inclusão é combinada à parte.'],
  ['Preciso fazer reunião?','Não. Tudo pode ser feito por mensagem, do diagnóstico à publicação.']
 ];
 document.getElementById('obs').innerHTML=F.map(f=>`<div class="ob"><button aria-expanded="false"><span>${f[0]}</span><span class="ic"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></button><div class="a"><p>${f[1]}</p></div></div>`).join('');
@@ -939,17 +946,42 @@ p,li{color:#cdd6cc}ul{padding-left:1.2rem}
 a.b{display:inline-block;margin-top:1.2rem;background:#b3c7ad;color:#18211c;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:999px}
 </style></head><body><header><div class="w"><img src="${document.querySelector('#logowrap img').src}" alt="GM"></div></header><main class="w">
 <h1>Privacidade</h1><div class="d">Atualizado em 14/12/2026</div>
-<p>Esta página explica como eu, responsável pela GM, trato as informações de quem usa este site.</p>
-<h2>O que eu recebo</h2><p>Só o que você escreve no formulário do diagnóstico gratuito: nome, especialidade, cidade e, se quiser, o nome no Google e o Instagram ou site atual.</p>
-<h2>Como chega até mim</h2><p>O formulário não envia nada para servidor. Ao clicar em enviar, o WhatsApp abre com a mensagem pronta, e ela só é enviada se você confirmar lá. A partir daí, a conversa segue as regras do próprio WhatsApp.</p>
-<h2>Para que uso</h2><p>Para fazer o diagnóstico e, se você pedir, a proposta. Não vendo nem repasso esses dados.</p>
+<p>Esta página explica como a GM trata as informações de quem usa este site.</p>
+<h2>O que a GM recebe</h2><p>Só o que você escreve no formulário do diagnóstico gratuito: nome, especialidade, cidade e, se quiser, o nome no Google e o Instagram ou site atual.</p>
+<h2>Como os dados chegam</h2><p>O formulário não envia nada para servidor. Ao clicar em enviar, o WhatsApp abre com a mensagem pronta, e ela só é enviada se você confirmar lá. A partir daí, a conversa segue as regras do próprio WhatsApp.</p>
+<h2>Para que são usados</h2><p>Para fazer o diagnóstico e, se você pedir, a proposta. A GM não vende nem repassa esses dados.</p>
 <h2>O que fica no seu navegador</h2><p>Apenas preferências de exibição, como a neve de dezembro ligada ou desligada. Não há cookies de publicidade. Os sites dos clientes só são carregados quando você pede para navegar neles.</p>
-<h2>Seus direitos</h2><p>Você pode pedir a qualquer momento para ver, corrigir ou apagar o que me enviou, como prevê a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Basta escrever no mesmo WhatsApp.</p>
+<h2>Seus direitos</h2><p>Você pode pedir a qualquer momento para ver, corrigir ou apagar o que enviou, como prevê a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Basta escrever no mesmo WhatsApp.</p>
 <a class="b" href="${wa('Olá! Tenho uma dúvida sobre os meus dados.')}" target="_blank" rel="noopener">Escrever sobre meus dados</a>
 </main></body></html>`;
 let privURL=null;
 document.querySelectorAll('[data-priv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
   privURL=privURL||URL.createObjectURL(new Blob([PRIV],{type:'text/html'}));window.open(privURL,'_blank')}));
+
+/* tooltip: some sozinho após 3 s no toque, fecha ao tocar fora ou rolar */
+(function(){
+  const box=document.createElement('div');box.id='tipbox';box.setAttribute('role','tooltip');document.body.appendChild(box);
+  const hover=matchMedia('(hover:hover)');let t=null;
+  function hide(){box.classList.remove('on');clearTimeout(t)}
+  function show(el,auto){
+    box.textContent=el.dataset.tip;box.style.maxWidth=Math.min(260,innerWidth-24)+'px';
+    const r=el.getBoundingClientRect(),bw=box.offsetWidth,bh=box.offsetHeight;
+    const x=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12);
+    let y=r.top-bh-10;if(y<76)y=r.bottom+10;
+    box.style.left=x+'px';box.style.top=y+'px';box.classList.add('on');
+    clearTimeout(t);if(auto)t=setTimeout(hide,3000);
+  }
+  document.querySelectorAll('.tip').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{if(hover.matches)show(el,false)});
+    el.addEventListener('mouseleave',()=>{if(hover.matches)hide()});
+    el.addEventListener('click',e=>{e.stopPropagation();show(el,true)});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el,true)}});
+    el.addEventListener('blur',hide);
+  });
+  document.addEventListener('click',hide);
+  addEventListener('scroll',hide,{passive:true});
+  addEventListener('resize',hide);
+})();
 
 /* live demo (lightbox) */
 const lb=document.getElementById('lb'),lbStage=document.getElementById('lbstage'),lbDev=document.getElementById('lbdev'),lbFrame=document.getElementById('lbframe');
@@ -1067,10 +1099,10 @@ function giftRain(){const pal=[['#b3c7ad','#eef1ec'],['#d23b30','#f6d98a'],['#f6
 
 /* mensagem no console */
 console.log('%c\n  ██████   ███    ███\n ██        ████  ████\n ██   ███  ██ ████ ██\n ██    ██  ██  ██  ██\n  ██████   ██      ██\n','color:#8fa889;font-family:monospace;font-weight:bold');
-console.log('%cOlá, curioso(a)! 👋%c\nGostou de espiar por trás do site? Eu também presto atenção nos detalhes.\nQuando quiser conversar, o diagnóstico gratuito está no fim da página.','font:600 16px Georgia,serif;color:#1f2a24','font:13px Inter,Arial,sans-serif;color:#5d6660');
+console.log('%cOlá, curioso(a)! 👋%c\nGostou de espiar por trás do site? A GM também presta atenção nos detalhes.\nQuando quiser conversar, o diagnóstico gratuito está no fim da página.','font:600 16px Georgia,serif;color:#1f2a24','font:13px Inter,Arial,sans-serif;color:#5d6660');
 
 /* plantão noturno (22h às 5h59) */
-if(HOUR>=22||HOUR<6){document.getElementById('heroeye').innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:.55em"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="#c9d6c4"/></svg>De plantão? Eu também.'}
+if(HOUR>=22||HOUR<6){document.getElementById('heroeye').innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-1px;margin-right:.55em"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="#c9d6c4"/></svg>De plantão? A GM também.'}
 
 /* título da aba */
 const TITLE=document.title;
