@@ -785,6 +785,18 @@ section.s,.priv{border-bottom-color:var(--line2)}
   .lbact a .t{display:none}
   .lbact a{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(238,241,236,.3);border-radius:50%;font-size:1rem}
 }
+
+/* aviso de cookies: só para quem chega por anúncio */
+#ck{position:fixed;left:16px;bottom:16px;z-index:60;max-width:360px;display:flex;align-items:center;gap:.9rem;background:#1f2a24;border:1px solid rgba(238,241,236,.14);border-radius:16px;padding:.6rem .7rem .6rem 1rem;font-size:.8rem;line-height:1.4;color:#cdd6cc;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+#ck.on{opacity:1;transform:none}
+#ck[hidden]{display:none}
+#ck p{margin:0}
+#ck a{color:#b3c7ad;text-underline-offset:.2em}
+.ckb{display:flex;gap:.4rem;flex:0 0 auto}
+.ckb button{font:inherit;font-size:.78rem;font-weight:700;padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(238,241,236,.28);background:transparent;color:#eef1ec;cursor:pointer}
+.ckb button:hover{border-color:#b3c7ad;color:#b3c7ad}
+.fine .fl{display:inline-flex;gap:1.2rem}
+@media (max-width:760px){#ck{left:10px;right:10px;bottom:10px;max-width:none;padding:.55rem .6rem .55rem .85rem;font-size:.76rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -981,7 +993,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
           <label><input type="radio" name="site" value="estou abrindo uma clínica"><span>Estou abrindo uma clínica</span></label>
         </div></div>
         <div class="ferr" id="ferr">Preencha nome, especialidade e cidade para a GM fazer a busca.</div>
-        <div class="send"><a class="tlink" href="#" data-priv style="font-weight:400;font-size:.86rem">Como trato esses dados</a><button class="btn" type="submit">Receber meu diagnóstico</button></div>
+        <div class="send"><a class="tlink" href="#" data-priv style="font-weight:400;font-size:.86rem">Como os dados são tratados</a><button class="btn" type="submit">Receber meu diagnóstico</button></div>
       </form>
     </div>
   </div>
@@ -1000,6 +1012,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
 
 </main>
 
+<div id="ck" role="dialog" aria-live="polite" aria-label="Cookies dos anúncios" hidden><p>A GM usa cookies para medir os anúncios. <a href="#" data-priv>Saiba mais</a></p><div class="ckb"><button type="button" data-ck="no">Recusar</button><button type="button" data-ck="yes">Aceitar</button></div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <div id="banner" class="banner" hidden><span id="bannertxt"></span><button id="bannerx" aria-label="Fechar">×</button></div>
@@ -1022,7 +1035,7 @@ section.s,.priv{border-bottom-color:var(--line2)}
       <div class="line"><b>GM · Sites e anúncios para médicos</b><span>Laudo emitido com dados coletados em 14/12/2026</span></div>
       <div class="c"><a class="btn" data-wa="footer" href="#">Iniciar uma conversa</a><small>pelo WhatsApp</small></div>
     </div>
-    <div class="fine mono"><span>© <span id="ano" class="ano">2026</span> GM · Gestão de tráfego pago e desenvolvimento de sistemas</span><a href="#" data-priv>Privacidade</a></div>
+    <div class="fine mono"><span>© <span id="ano" class="ano">2026</span> GM · Gestão de tráfego pago e desenvolvimento de sistemas</span><span class="fl"><a href="#" id="ckpref" hidden>Cookies</a><a href="#" data-priv>Privacidade</a></span></div>
   </div>
 </footer>
 
@@ -1113,6 +1126,7 @@ dg.addEventListener('submit',e=>{e.preventDefault();
   if(v('f-gmb'))t+='\nNome no Google: '+v('f-gmb');
   if(v('f-ig'))t+='\nInstagram ou site: '+v('f-ig');
   t+='\nSituação: '+document.querySelector('input[name=site]:checked').value;
+  if(window.gmTrack)gmTrack('Lead');
   open(wa(t),'_blank','noopener')});
 dg.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
 
@@ -1153,7 +1167,7 @@ a.b{display:inline-block;margin-top:1.2rem;background:#b3c7ad;color:#18211c;text
 <h2>O que a GM recebe</h2><p>Só o que você escreve no formulário do diagnóstico gratuito: nome, especialidade, cidade e, se quiser, o nome no Google e o Instagram ou site atual.</p>
 <h2>Como os dados chegam</h2><p>O formulário não envia nada para servidor. Ao clicar em enviar, o WhatsApp abre com a mensagem pronta, e ela só é enviada se você confirmar lá. A partir daí, a conversa segue as regras do próprio WhatsApp.</p>
 <h2>Para que são usados</h2><p>Para fazer o diagnóstico e, se você pedir, a proposta. A GM não vende nem repassa esses dados.</p>
-<h2>O que fica no seu navegador</h2><p>Apenas preferências de exibição, como a neve de dezembro ligada ou desligada. Não há cookies de publicidade. Os sites dos clientes só são carregados quando você pede para navegar neles.</p>
+<h2>O que fica no seu navegador</h2><p>Preferências de exibição, como a neve de dezembro ligada ou desligada. Os sites dos clientes só são carregados quando você pede para navegar neles.</p><h2>Cookies de medição dos anúncios</h2><p>Quem chega ao site por um anúncio da GM vê um aviso pedindo autorização para usar o Pixel da Meta, que mede visitas, cliques para o WhatsApp e pedidos de diagnóstico vindos dos anúncios. Ele só é ativado se você aceitar. Nenhuma informação digitada no formulário é enviada à Meta. Para quem chega por outros caminhos, o Pixel não é carregado. Você pode mudar sua escolha a qualquer momento pelo link "Cookies" no rodapé do site.</p>
 <h2>Seus direitos</h2><p>Você pode pedir a qualquer momento para ver, corrigir ou apagar o que enviou, como prevê a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Basta escrever no mesmo WhatsApp.</p>
 <a class="b" href="${wa('Olá! Tenho uma dúvida sobre os meus dados.')}" target="_blank" rel="noopener">Escrever sobre meus dados</a>
 </main></body></html>`;
@@ -1372,6 +1386,34 @@ if(MO===9&&DA===18){const bn=document.getElementById('banner');document.getEleme
 const spy=[...document.querySelectorAll('#links a[href^="#"]:not(.go)')].map(a=>[a,document.querySelector(a.getAttribute('href'))]);
 function onSpy(){const y=scrollY+innerHeight*.35;let cur=null;spy.forEach(([a,sec])=>{if(sec.offsetTop<=y&&sec.offsetTop+sec.offsetHeight>y)cur=a});spy.forEach(([a])=>a.classList.toggle('cur',a===cur))}
 addEventListener('scroll',onSpy,{passive:true});onSpy();
+
+/* ===== Pixel da Meta: só para quem chega por anúncio (utm_medium=pago) e só após consentimento ===== */
+(function(){
+  const PIXEL='2622101801623151',KEY='gm_ck';
+  const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+  const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+  let on=false;
+  function load(){
+    if(on)return;on=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',PIXEL);fbq('track','PageView');
+  }
+  window.gmTrack=ev=>{if(on&&window.fbq)fbq('track',ev)};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gmTrack('Contact')},true);
+  const ck=document.getElementById('ck'),pref=document.getElementById('ckpref');
+  const fromAd=/(^|[?&])utm_medium=pago(&|$)/.test(location.search);
+  function show(){ck.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add('on')))}
+  function hide(){ck.classList.remove('on');setTimeout(()=>{ck.hidden=true},350)}
+  ck.querySelectorAll('[data-ck]').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.ck;set(v);hide();pref.hidden=false;
+    if(v==='yes')load();else if(on){try{fbq('consent','revoke')}catch(e){}}
+  }));
+  pref.addEventListener('click',e=>{e.preventDefault();show()});
+  const c=get();
+  if(c){pref.hidden=false;if(c==='yes')load()}
+  else if(fromAd){setTimeout(show,reduce?300:2600)}
+})();
+
 </script>
 </body>
 </html>
